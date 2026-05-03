@@ -1,0 +1,13 @@
+{
+  "name": "European Open-Source & Alternative Tech Fair",
+  "edition": 1,
+  "location": "Varšava (Polsko)",
+  "startDate": "2025-05-01",
+  "endDate": "2025-05-04",
+  "description": "První ročník oslavy evropských produktů a open-source veletrh.",
+  "ticketsUrl": "https://tickets.example.com",
+  "links": {
+    "website": "https://example.com",
+    "facebook": "https://facebook.com/example"
+  }
+}

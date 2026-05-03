@@ -1,0 +1,264 @@
+openapi: 3.1.0
+info:
+  title: European Open-Source & Alternative Tech Fair API
+  version: 1.0.0
+  description: API festivalu
+servers:
+  - url: http://localhost:8080/api
+    description: Lokální vývojový server
+paths:
+  /festival:
+    get:
+      summary: Získat základní informace o festivalu
+      responses:
+        '200':
+          description: Vrácení dat o festivalu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Festival'
+        '400':
+          description: Neplatný požadavek
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Festival nenalezen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /venues:
+    get:
+      summary: Seznam všech scén (venues/stages)
+      responses:
+        '200':
+          description: Úspěšné vrácení seznamu
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Venue'
+        '400':
+          description: Neplatný požadavek
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Žádné venues nenalezeny
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /venues/{id}:
+    get:
+      summary: Detail konkrétní scény (stage)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Detail scény
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Venue'
+        '400':
+          description: Neplatný formát ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Venue nenalezena
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /performers:
+    get:
+      summary: Seznam všech vystavovatelů a startupů
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: Stránkovaný seznam vystavovatelů
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Performer'
+        '400':
+          description: Neplatné parametry stránkování
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Žádní performers nenalezeni
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /performers/{id}:
+    get:
+      summary: Detail vystavovatele podle ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Detail vystavovatele
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Performer'
+        '400':
+          description: Neplatný formát ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Performer nenalezen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /events:
+    get:
+      summary: Program festivalu
+      parameters:
+        - name: day
+          in: query
+          description: Filtr podle data (např. 2025-05-01)
+          schema:
+            type: string
+            format: date
+        - name: venueId
+          in: query
+          description: Filtr podle ID scény (stageId)
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Úspěšné vrácení programu
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+        '400':
+          description: Neplatné parametry filtru
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Žádné eventy nenalezeny
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /events/{id}:
+    get:
+      summary: Detail programové položky
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Úspěšné vrácení položky
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '400':
+          description: Neplatný formát ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Položka nenalezena
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+      required: [message]
+    Festival:
+      type: object
+      properties:
+        name: { type: string }
+        edition: { type: integer }
+        location: { type: string }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        description: { type: string }
+        ticketsUrl: { type: string }
+        links:
+          type: object
+          properties:
+            website: { type: string }
+            facebook: { type: string }
+          required: [website, facebook]
+      required: [name, edition, location, startDate, endDate, description, ticketsUrl, links]
+    Venue:
+      type: object
+      properties:
+        id: { type: string }
+        type: { type: string }
+        name: { type: string }
+    Performer:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        company: { type: string }
+        category: { type: string }
+        location: { type: string }
+        content: { type: string }
+        website: { type: string }
+        representative: { type: string }
+        contactEmail: { type: string }
+      required: [id, name, company, category, location, content, website, representative, contactEmail]
+    Event:
+      type: object
+      properties:
+        id: { type: string }
+        stageId: { type: string }
+        date: { type: string, format: date }
+        title: { type: string }
+        presenter: { type: string }
+        time: { type: string }
+      required: [id, stageId, date, title, presenter, time]

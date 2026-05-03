@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single Event Schema",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "stageId": { "type": "string" },
+    "date": { "type": "string", "format": "date" },
+    "title": { "type": "string" },
+    "presenter": { "type": "string" },
+    "time": { "type": "string" }
+  },
+  "required": ["id", "stageId", "date", "title", "presenter", "time"]
+}

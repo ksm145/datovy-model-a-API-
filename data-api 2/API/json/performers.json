@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "name": "Linux Foundation",
+    "company": "Linux Foundation",
+    "category": "Software",
+    "location": "A01",
+    "content": "Kernel development & community governance",
+    "website": "https://www.linuxfoundation.org",
+    "representative": "Anna Novak",
+    "contactEmail": "anna.novak@linuxfoundation.org"
+  },
+  {
+    "id": 2,
+    "name": "Nextcloud",
+    "company": "Nextcloud GmbH",
+    "category": "Software",
+    "location": "A02",
+    "content": "Self-hosted file sync & collaboration",
+    "website": "https://nextcloud.com",
+    "representative": "Markus Schmidt",
+    "contactEmail": "markus.schmidt@nextcloud.com"
+  }
+]

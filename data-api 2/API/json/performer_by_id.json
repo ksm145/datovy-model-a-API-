@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Linux Foundation",
+  "company": "Linux Foundation",
+  "category": "Software",
+  "location": "A01",
+  "content": "Kernel development & community governance",
+  "website": "https://www.linuxfoundation.org",
+  "representative": "Anna Novak",
+  "contactEmail": "anna.novak@linuxfoundation.org"
+}

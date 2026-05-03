@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Single Performer Schema",
+  "type": "object",
+  "properties": {
+    "id": { "type": "integer" },
+    "name": { "type": "string" },
+    "company": { "type": "string" },
+    "category": { "type": "string" },
+    "location": { "type": "string" },
+    "content": { "type": "string" },
+    "website": { "type": "string" },
+    "representative": { "type": "string" },
+    "contactEmail": { "type": "string" }
+  },
+  "required": ["id", "name", "company", "category", "location", "content", "website", "representative", "contactEmail"]
+}
